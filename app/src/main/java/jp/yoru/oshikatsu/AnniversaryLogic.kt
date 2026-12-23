@@ -4,7 +4,7 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
 object AnniversaryLogic {
-    /** 次回記念日までの日数。date は yyyy-MM-dd または MM-dd。未設定・不正なら null。当日は 0。 */
+    /** ⚙️ 次回記念日までの日数。date は yyyy-MM-dd または MM-dd。未設定・不正なら null。当日は 0。 */
     fun daysUntilNext(date: String, today: LocalDate): Long? {
         if (date.isBlank()) return null
         return try {

@@ -4,6 +4,6 @@ dist/
 *.iml
 .idea/
 local.properties
-# R8 単体 jar は大きい (約17MB) ので追跡しない。無くても build-tools の d8 でビルドできる
+# 🎨 R8 単体 jar は大きい (約17MB) ので追跡しない。無くても build-tools の d8 でビルドできる
 tools/r8-*.jar
-# debug.keystore は安定署名のため意図的に追跡する (除外しない)
+# 🔐 debug.keystore は安定署名のため意図的に追跡する (除外しない)

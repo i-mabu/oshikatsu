@@ -1,6 +1,6 @@
 package jp.yoru.oshikatsu
 
-/** APIキー未設定・通信失敗時に使う同梱サンプル。実在チャンネルIDは含めない（IDは sample- 接頭辞）。 */
+/** ⚙️ APIキー未設定・通信失敗時に使う同梱サンプル。実在チャンネルIDは含めない（IDは sample- 接頭辞）。 */
 object SampleData {
 val CANDIDATE_NAMES = listOf("一ノ瀬うるは", "ローレン・イロアス", "珠乃井ナナ", "chibidoki", "ズズちゃんねる")
 

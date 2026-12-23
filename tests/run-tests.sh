@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 純ロジック単体テスト (JVM)
+# 🧪 純ロジック単体テスト (JVM)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export JAVA_HOME="${JAVA_HOME:-$HOME/workspace/tools/jdk-21}"

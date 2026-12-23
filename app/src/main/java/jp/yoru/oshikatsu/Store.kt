@@ -3,7 +3,7 @@ package jp.yoru.oshikatsu
 import android.content.Context
 import android.content.SharedPreferences
 
-/** 端末内保存: お気に入り / 記念日 / メモ / APIキー。外部送信はしない。 */
+/** 📁 端末内保存: お気に入り / 記念日 / メモ / APIキー。外部送信はしない。 */
 class Store(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences("oshikatsu", Context.MODE_PRIVATE)
 

@@ -1,6 +1,6 @@
 package jp.yoru.oshikatsu
 
-/** 依存ライブラリなしの最小 JSON パーサ。値は Map<String,Any?> / List<Any?> / String / Double / Boolean / null。 */
+/** 💡 依存ライブラリなしの最小 JSON パーサ。値は Map<String,Any?> / List<Any?> / String / Double / Boolean / null。 */
 object MiniJson {
     fun parse(text: String): Any? {
         val p = Parser(text)

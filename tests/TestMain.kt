@@ -8,7 +8,7 @@ object TestMain {
         passed++; println("ok: $name")
     }
     @JvmStatic fun main(args: Array<String>) {
-        // 記念日カウントダウン
+        // 💡 記念日カウントダウン
         val today = LocalDate.of(2026, 12, 5)
         verify(AnniversaryLogic.daysUntilNext("2020-12-05", today) == 0L, "debut today is 0")
         verify(AnniversaryLogic.daysUntilNext("12-06", today) == 1L, "birthday tomorrow is 1")
@@ -17,7 +17,7 @@ object TestMain {
         verify(AnniversaryLogic.daysUntilNext("2020-02-30", today) == null, "invalid date is null")
         verify(AnniversaryLogic.label("誕生日", "", today).contains("未設定"), "label unset")
 
-        // Holodex JSON パース
+        // 💡 Holodex JSON パース
         val channels = HolodexParser.parseChannels(SampleData.CHANNELS_JSON)
         verify(channels.size == 3, "sample channels size")
         verify(channels[0].subscriberCount == 123000L, "subscriber count parsed")
@@ -29,7 +29,7 @@ object TestMain {
         verify(HolodexParser.parseChannels("{}").isEmpty(), "empty object parses to empty")
         verify(HolodexParser.parseVideos("[]").isEmpty(), "empty array parses to empty")
 
-        // フィルタ / ソート
+        // 💡 フィルタ / ソート
         verify(FilterLogic.filterVideosByOrg(videos, "Nijisanji").size == 2, "filter by org")
         verify(FilterLogic.filterVideosByOrg(videos, "").size == 3, "filter all")
         verify(FilterLogic.sortForOshi(videos).first().isLive, "live sorted first")

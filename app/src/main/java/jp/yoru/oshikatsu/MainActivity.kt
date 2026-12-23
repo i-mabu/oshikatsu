@@ -183,13 +183,13 @@ class MainActivity : Activity() {
         val star = Button(this).apply { text = if (store.isFavorite(ch.id)) "★ 登録済み（解除）" else "☆ 推し登録" }
         star.setOnClickListener { store.toggleFavorite(ch); showDetail(ch) }
         content.addView(star)
-        // 関連動画導線
+        // 💡 関連動画導線
         FilterLogic.videosForChannel(videosCache, ch.id).forEach { v ->
             val b = Button(this).apply { text = (if (v.isLive) "🔴 " else "") + v.title }
             if (!v.id.startsWith("sample-")) b.setOnClickListener { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(v.youtubeUrl()))) }
             content.addView(b)
         }
-        // 記念日編集
+        // 💡 記念日編集
         header("記念日")
         val anniv = store.anniversary(ch.id)
         val debutInput = EditText(this).apply { hint = "デビュー日 yyyy-MM-dd"; setText(anniv.debutDate) }
@@ -201,7 +201,7 @@ class MainActivity : Activity() {
             Toast.makeText(this, "保存しました", Toast.LENGTH_SHORT).show(); showDetail(ch)
         }
         content.addView(saveAnniv)
-        // メモ
+        // 💡 メモ
         header("推し活メモ")
         store.memos(ch.id).forEach { content.addView(text("${it.date}: ${it.text}")) }
         val memoInput = EditText(this).apply { hint = "一言メモ" }

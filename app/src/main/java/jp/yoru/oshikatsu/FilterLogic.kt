@@ -5,7 +5,7 @@ object FilterLogic {
     fun orgLabel(org: String): String = when (org) {
         "" -> "すべて"; "VSPO" -> "VSPO!"; else -> org
     }
-    /** Holodex API の org パラメータ値。VSPO は API 上 "VSpo" 表記の揺れがあるため表示名と分ける。 */
+    /** 🌐 Holodex API の org パラメータ値。VSPO は API 上 "VSpo" 表記の揺れがあるため表示名と分ける。 */
     fun orgApiValue(org: String): String = org
 
     fun filterVideosByOrg(videos: List<LiveVideo>, org: String): List<LiveVideo> =
@@ -19,7 +19,7 @@ object FilterLogic {
         }
     }
 
-    /** 推しタブ用: ライブ中を先頭、次に開始予定（時刻順）、それ以外。 */
+    /** 🚀 推しタブ用: ライブ中を先頭、次に開始予定（時刻順）、それ以外。 */
     fun sortForOshi(videos: List<LiveVideo>): List<LiveVideo> =
         videos.sortedWith(compareBy(
             { if (it.isLive) 0 else if (it.status == "upcoming") 1 else 2 },

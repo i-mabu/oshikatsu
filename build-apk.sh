@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# よる推し活 - オフライン手動ビルド (Gradle/AGP不使用: aapt2 + kotlinc + D8)
+# 🏗️ よる推し活 - オフライン手動ビルド (Gradle/AGP不使用: aapt2 + kotlinc + D8)
 # 依存は kotlin-stdlib と Android 標準のみ。dex化は単体R8 jarがあればそれを、
 # 無ければ build-tools の d8 を使う (tools/r8-*.jar は大きいので git 追跡外)。
 set -euo pipefail

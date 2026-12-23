@@ -4,7 +4,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 
-/** Holodex API v2 への GET のみ。失敗時は例外を投げ、呼び出し側がサンプルモードへ落とす。 */
+/** ⚠️ Holodex API v2 への GET のみ。失敗時は例外を投げ、呼び出し側がサンプルモードへ落とす。 */
 class HolodexClient(private val apiKey: String) {
     private fun get(path: String): String {
         val conn = URL("https://holodex.net/api/v2$path").openConnection() as HttpURLConnection
@@ -30,7 +30,7 @@ class HolodexClient(private val apiKey: String) {
         HolodexParser.parseChannels(get("/channels?type=vtuber&limit=$limit&offset=$offset&sort=subscriber_count&order=desc"))
 
     fun searchChannels(query: String): List<VtuberChannel> {
-        // Holodex に名前検索専用エンドポイントは無いため、一覧を取得して端末側で絞る
+        // 🧭 Holodex に名前検索専用エンドポイントは無いため、一覧を取得して端末側で絞る
         return FilterLogic.filterChannelsByQuery(channels(100, 0), query)
     }
 

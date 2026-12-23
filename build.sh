@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# よる推し活 - 一括ビルド: 単体テスト → APKビルド
+# 🧪 よる推し活 - 一括ビルド: 単体テスト → APKビルド
 #   ./build.sh [--skip-tests]
 set -euo pipefail
 cd "$(dirname "$0")"
