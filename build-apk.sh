@@ -51,13 +51,18 @@ cp "$WORK/app-unsigned.apk" "$WORK/app-with-dex.apk"
 "$BUILD_TOOLS/zipalign" -f -p 4 "$WORK/app-with-dex.apk" "$WORK/app-aligned.apk"
 
 echo "[6/6] sign"
-KEYSTORE="${YORU_OSHIKATSU_KEYSTORE:-debug.keystore}"
+# 🔐 署名鍵: 既定は同梱のdebug.keystore。正式鍵は環境変数で指定する（値はファイルに書かない）
+# 💡 RELEASE_KEYSTORE / RELEASE_KEYSTORE_PASS / RELEASE_KEY_ALIAS / RELEASE_KEY_PASS
+KEYSTORE="${YORU_OSHIKATSU_KEYSTORE:-${RELEASE_KEYSTORE:-debug.keystore}}"
+KEYSTORE_PASS="${RELEASE_KEYSTORE_PASS:-android}"
+KEY_ALIAS="${RELEASE_KEY_ALIAS:-androiddebugkey}"
+KEY_PASS="${RELEASE_KEY_PASS:-$KEYSTORE_PASS}"
 if [ ! -f "$KEYSTORE" ]; then
   if [ "$KEYSTORE" = "debug.keystore" ]; then
     "$KEYTOOL" -genkeypair -keystore "$KEYSTORE" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=YoruOshikatsu,C=JP" >/dev/null 2>&1
   else echo "鍵ストアが見つかりません: $KEYSTORE" >&2; exit 1; fi
 fi
-"$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out "$WORK/yoru-oshikatsu.apk" "$WORK/app-aligned.apk"
+"$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-pass "pass:$KEYSTORE_PASS" --key-pass "pass:$KEY_PASS" --ks-key-alias "$KEY_ALIAS" --out "$WORK/yoru-oshikatsu.apk" "$WORK/app-aligned.apk"
 "$BUILD_TOOLS/apksigner" verify --print-certs "$WORK/yoru-oshikatsu.apk" | head -3
 mkdir -p dist; cp "$WORK/yoru-oshikatsu.apk" dist/yoru-oshikatsu.apk
 echo "OK: dist/yoru-oshikatsu.apk"
