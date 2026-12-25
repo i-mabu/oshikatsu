@@ -23,3 +23,19 @@
   and commits are GPG-signed.
 - Never write secrets or personal information in issues or pull
   requests; mask them first.
+
+## Dependency updates
+
+- There are no library dependencies; external dependencies are GitHub
+  Actions and the version-pinned toolchain (JDK, Android SDK, Kotlin, etc.).
+  Keep toolchain versions pinned in workflows and build scripts, and verify
+  downloads (for example by SHA-256).
+- Action updates arrive as Dependabot PRs (weekly; minor/patch grouped,
+  major separate). Merge only when CI is green, and review major updates
+  before merging.
+- If you add a library dependency, add its declaration and lockfile
+  (transitive pins), lockfile-exact install, and a CI dependency audit in
+  the same change. Audit exclusions are allowed one at a time, only when
+  no fixed version exists, with the reason and confirmation date recorded.
+- To roll back, revert the update commit. If a declaration and lockfile
+  exist, revert them together, never only one.
