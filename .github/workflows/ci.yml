@@ -12,9 +12,18 @@ on:
       - 'docs/**'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # 💡 キャンセルはPRのみ（main・タグの実行は最後まで通す）
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Set up JDK 21
@@ -24,7 +33,9 @@ jobs:
           java-version: '21'
       - name: Set up Kotlin 2.0.21
         run: |
-          curl -sL -o /tmp/kotlin.zip https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip
+          curl -fsSL -o /tmp/kotlin.zip https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip
+          # 🔐 公式配布のSHA-256で検証してから展開する
+          echo "0352c0a45bd22f80f6b26e485cd04da8047baa5de54865281fb9f89a4a7bcf2a  /tmp/kotlin.zip" | sha256sum -c -
           unzip -q /tmp/kotlin.zip -d "$HOME/kotlin-dist"
           echo "KOTLIN_HOME=$HOME/kotlin-dist/kotlinc" >> "$GITHUB_ENV"
       - name: Set up Android SDK
@@ -44,3 +55,15 @@ jobs:
           name: yoru-oshikatsu-apk
           path: dist/yoru-oshikatsu.apk
           if-no-files-found: error
+
+  # 🔐 秘密情報の混入を履歴全体で検査する（検出値はログへ再掲しない）
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

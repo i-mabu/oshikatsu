@@ -13,4 +13,6 @@ kotlin_compile "$OUT_DIR" "" \
   app/src/main/java/jp/yoru/oshikatsu/FilterLogic.kt \
   app/src/main/java/jp/yoru/oshikatsu/SampleData.kt \
   tests/TestMain.kt
-"$JAVA_HOME/bin/java" -Dfile.encoding=UTF-8 -Duser.timezone=Asia/Tokyo -cp "$OUT_DIR:$KOTLIN_STDLIB_JAR" TestMain
+# 🧪 テスト0件の素通りを防ぐ
+"$JAVA_HOME/bin/java" -Dfile.encoding=UTF-8 -Duser.timezone=Asia/Tokyo -cp "$OUT_DIR:$KOTLIN_STDLIB_JAR" TestMain | tee "$OUT_DIR/test.log"
+grep -Eq 'ALL TESTS PASSED: [1-9][0-9]* checks' "$OUT_DIR/test.log"
