@@ -1,52 +1,60 @@
-# よる推し活
+# Yoru Oshikatsu
 
-VTuberの推し活のための Android アプリ（Kotlin、標準Viewのみ、依存ライブラリ最小）。
-パッケージ名 `jp.yoru.oshikatsu`、minSdk 26 / targetSdk 34。
+[English](README.md) | [日本語](README.ja.md)
 
-## 機能
+An Android app for following VTubers ("oshikatsu"). Kotlin, standard Views only, minimal dependencies.
+Package `jp.yoru.oshikatsu`, minSdk 26 / targetSdk 34. The app UI is in Japanese.
 
-- **推しタブ**: お気に入りVTuberだけを集約。ライブ中を最上部に、次回配信予定と記念日カウントダウン（デビュー日・誕生日）をカード表示
-- **ライブタブ**: Holodex のライブ中＋開始予定一覧。事務所フィルタ（すべて / Hololive / Nijisanji / VSPO! / Independents など）
-- **検索タブ**: チャンネル検索・一覧から ★ で推し登録。詳細で登録者数・動画本数、最新動画/配信への導線（YouTubeを開く）
-- **推し詳細**: 記念日（デビュー日・誕生日）の登録・編集、推し活メモ（日付＋一言、端末内保存）、その人のライブ/予定
-- **設定タブ**: Holodex APIキーの入力・保存・削除、サンプルモードの説明
+## Features
 
-初期候補として「一ノ瀬うるは」「ローレン・イロアス」「珠乃井ナナ」「chibidoki」「ズズちゃんねる」の名前を表示します（チャンネルIDは推測で入れていません。名前で検索して登録してください）。記念日も未設定が初期値です。
+- **Favorites tab**: Only your favorite VTubers. Live streams pinned to the top, next scheduled streams and anniversary countdowns (debut date / birthday) as cards
+- **Live tab**: Live and upcoming streams from Holodex, with agency filters (All / Hololive / Nijisanji / VSPO! / Independents, etc.)
+- **Search tab**: Search channels and star them as favorites. Details show subscriber/video counts and links to the latest video/stream (opens YouTube)
+- **Favorite details**: Register/edit anniversaries (debut date / birthday), oshikatsu notes (date + one line, stored on device), that channel's live/upcoming streams
+- **Settings tab**: Enter/save/delete your Holodex API key, sample-mode explanation
 
-## データ源とサンプルモード
+Initial suggestions show the names 一ノ瀬うるは, ローレン・イロアス, 珠乃井ナナ, chibidoki, and ズズちゃんねる
+(channel IDs are not guessed; search by name to register them). Anniversaries start unset.
 
-データ源は [Holodex API v2](https://holodex.net/api/v2) です。
+## Data source and sample mode
 
-- APIキーは設定タブで入力し、端末内（SharedPreferences）にのみ保存します。コードには埋め込んでいません
-- 外部送信は Holodex API への GET のみです。お気に入り・記念日・メモは端末内のみに保存します
-- **サンプルモード**: APIキー未設定、または通信に失敗した場合、同梱サンプルデータで全画面が動作します。画面上部のバナーでその旨を明示します。サンプルは実在のチャンネルではありません（IDは `sample-` 接頭辞）
+The data source is the [Holodex API v2](https://holodex.net/api/v2).
 
-### Holodex APIキーの取得方法
+- The API key is entered in the Settings tab and stored only on the device (SharedPreferences). It is not embedded in the code
+- The only external traffic is GET requests to the Holodex API. Favorites, anniversaries, and notes stay on the device
+- **Sample mode**: With no API key, or when the network fails, every screen works with bundled sample data, with a banner saying so. The samples are not real channels (IDs use the `sample-` prefix)
 
-1. https://holodex.net を開き、アカウントを作成してログインする
-2. 右上のプロフィールメニューから Settings（設定）を開く
-3. API Key の項目でキーを発行・コピーする
-4. 本アプリの設定タブに貼り付けて「保存」する
+### Getting a Holodex API key
 
-## ビルド
+1. Open https://holodex.net, create an account, and log in
+2. Open Settings from the profile menu at the top right
+3. Issue and copy a key in the API Key section
+4. Paste it into the app's Settings tab and save
 
-Gradle/AGPを使わないオフライン手動ビルドです（aapt2 + kotlinc + D8）。
+## Building
+
+Offline manual build without Gradle/AGP (aapt2 + kotlinc + D8).
 
 ```sh
-./build.sh            # 単体テスト → APKビルド → dist/yoru-oshikatsu.apk
+./build.sh            # unit tests -> APK build -> dist/yoru-oshikatsu.apk
 ./build.sh --skip-tests
-./tests/run-tests.sh  # 単体テストのみ
+./tests/run-tests.sh  # unit tests only
 ```
 
-Windows では `build.bat`（Git Bash / WSL 経由で build.sh を実行）。
+On Windows, use `build.bat` (runs build.sh via Git Bash / WSL).
 
-必要環境: JDK 21、Kotlin 2.0.21、Android SDK（platforms;android-34 / build-tools;34.0.0）。
-この開発VMでは `~/workspace/tools/` 配下のツールチェーンを自動で使います。
+Requirements: JDK 21, Kotlin 2.0.21, Android SDK (platforms;android-34 / build-tools;34.0.0).
 
-署名は同梱の `debug.keystore`（安定署名のため git 追跡対象）が既定です。自分の鍵を使う場合は環境変数 `YORU_OSHIKATSU_KEYSTORE` で指定してください。
+Signing defaults to the bundled `debug.keystore` (tracked in git for a stable signature).
+To use your own key, set the `YORU_OSHIKATSU_KEYSTORE` environment variable
+(or the `RELEASE_KEYSTORE` / `RELEASE_KEYSTORE_PASS` / `RELEASE_KEY_ALIAS` / `RELEASE_KEY_PASS` variables).
 
-## 構成
+## Layout
 
-- `app/src/main/java/jp/yoru/oshikatsu/` — 本体（MainActivity / HolodexClient / HolodexParser / MiniJson / AnniversaryLogic / FilterLogic / SampleData / Store）
-- `tests/` — 純ロジックの JVM 単体テスト（記念日計算、JSONパース、フィルタ）
-- `DESIGN.md` — 設計メモ
+- `app/src/main/java/jp/yoru/oshikatsu/` — the app (MainActivity / HolodexClient / HolodexParser / MiniJson / AnniversaryLogic / FilterLogic / SampleData / Store)
+- `tests/` — JVM unit tests for pure logic (anniversary calculation, JSON parsing, filters)
+- `DESIGN.md` — design notes (Japanese)
+
+## License
+
+[MIT License](LICENSE).

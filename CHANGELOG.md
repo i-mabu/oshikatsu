@@ -3,6 +3,7 @@
 
 ## [Unreleased]
 
+- 文書: READMEを英日二本立て化（README.md=英語、README.ja.md=日本語、冒頭に言語切替リンク）。ライセンス節を追加
 - CI: Kotlinコンパイラ取得時のSHA-256検証、permissions最小化、timeout、PRのみキャンセル、秘密スキャン、テスト0件ガードを追加。
 
 ## 1.0.0 (2026-12-05)
