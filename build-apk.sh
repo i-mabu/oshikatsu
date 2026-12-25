@@ -51,7 +51,7 @@ cp "$WORK/app-unsigned.apk" "$WORK/app-with-dex.apk"
 "$BUILD_TOOLS/zipalign" -f -p 4 "$WORK/app-with-dex.apk" "$WORK/app-aligned.apk"
 
 echo "[6/6] sign"
-# 🔐 署名鍵: 既定は同梱のdebug.keystore。正式鍵は環境変数で指定する（値はファイルに書かない）
+# 🔐 署名鍵: ローカル既定は自動生成のdebug.keystore（git管理外）。配布は正式鍵を環境変数で指定する（値はファイルに書かない）
 # 💡 RELEASE_KEYSTORE / RELEASE_KEYSTORE_PASS / RELEASE_KEY_ALIAS / RELEASE_KEY_PASS
 KEYSTORE="${YORU_OSHIKATSU_KEYSTORE:-${RELEASE_KEYSTORE:-debug.keystore}}"
 KEYSTORE_PASS="${RELEASE_KEYSTORE_PASS:-android}"

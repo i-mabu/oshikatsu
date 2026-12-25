@@ -45,9 +45,13 @@ On Windows, use `build.bat` (runs build.sh via Git Bash / WSL).
 
 Requirements: JDK 21, Kotlin 2.0.21, Android SDK (platforms;android-34 / build-tools;34.0.0).
 
-Signing defaults to the bundled `debug.keystore` (tracked in git for a stable signature).
-To use your own key, set the `YORU_OSHIKATSU_KEYSTORE` environment variable
-(or the `RELEASE_KEYSTORE` / `RELEASE_KEYSTORE_PASS` / `RELEASE_KEY_ALIAS` / `RELEASE_KEY_PASS` variables).
+Releases are signed with the official release key (certificate SHA-256:
+`10:D1:EC:1A:2C:1A:F5:F9:E5:9E:E4:4D:97:FE:A4:73:41:D6:02:67:34:C6:6F:F4:6E:33:C7:73:F2:42:89:8F`). Local builds default to a locally generated debug key
+(`debug.keystore`, not tracked in git). To use your own key, set the
+`YORU_OSHIKATSU_KEYSTORE` environment variable (or the `RELEASE_KEYSTORE` /
+`RELEASE_KEYSTORE_PASS` / `RELEASE_KEY_ALIAS` / `RELEASE_KEY_PASS` variables).
+The old debug key remains in git history, so verify releases against the
+fingerprint above.
 
 ## Layout
 

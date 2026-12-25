@@ -46,7 +46,7 @@ Windows では `build.bat`（Git Bash / WSL 経由で build.sh を実行）。
 必要環境: JDK 21、Kotlin 2.0.21、Android SDK（platforms;android-34 / build-tools;34.0.0）。
 この開発VMでは `~/workspace/tools/` 配下のツールチェーンを自動で使います。
 
-署名は同梱の `debug.keystore`（安定署名のため git 追跡対象）が既定です。自分の鍵を使う場合は環境変数 `YORU_OSHIKATSU_KEYSTORE` で指定してください。
+配布物は正式な配布署名鍵で署名します（証明書SHA-256: `10:D1:EC:1A:2C:1A:F5:F9:E5:9E:E4:4D:97:FE:A4:73:41:D6:02:67:34:C6:6F:F4:6E:33:C7:73:F2:42:89:8F`）。ローカルビルドの既定は自動生成されるデバッグ鍵（`debug.keystore`、git管理外）です。自分の鍵を使う場合は環境変数 `YORU_OSHIKATSU_KEYSTORE` 等で指定してください。旧版のデバッグ鍵は履歴に残っているため、配布物の真正性は上記フィンガープリントで確認してください。
 
 ## 構成
 
