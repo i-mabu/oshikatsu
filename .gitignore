@@ -9,3 +9,4 @@ tools/r8-*.jar
 # 🔐 署名鍵はリポジトリに入れない（正式鍵はGitHub Secrets、デバッグ鍵はローカル生成）
 *.keystore
 *.jks
+.DS_Store
