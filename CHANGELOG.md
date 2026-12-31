@@ -3,6 +3,8 @@
 
 ## [Unreleased]
 
+- CONTRIBUTINGを日本語正本化し（日本語 `CONTRIBUTING.md`／英語 `CONTRIBUTING.en.md`）、言語切替リンクを更新した。
+
 - 文書: 日本語READMEを正本（`README.md`）とし、英語版を `README.en.md` へ移して言語切替リンクを更新した。
 - 依存関係の不安定化を防ぐ機構をそろえた（Dependabot週次・minor/patchグループ化・major分離、更新・戻し手順の文書化。ライブラリ依存は無くツールチェーンは版固定済み）
 
